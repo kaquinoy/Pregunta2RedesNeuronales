@@ -1,0 +1,8 @@
+torch
+torchvision
+albumentations
+opencv-python
+scikit-learn
+pillow
+numpy
+matplotlib
