@@ -1,0 +1,34 @@
+Retinal Vessel Segmentation Report
+===============================
+
+1. Estudio de ablación
+----------------------------------------
+No se ejecutó el estudio de ablación. Usa --run-ablations para activarlo.
+
+2. Evaluación en distribución sobre DRIVE
+----------------------------------------
+F1: 0.9694
+Sensibilidad: 0.9407
+Especificidad: 1.0000
+AUC-ROC: 0.9995
+Tendencia de IoU en validación DRIVE: [0.35689459116147354, 0.940655712607364]
+
+3. Generalización a CHASE_DB1
+----------------------------------------
+F1: 0.1886
+Sensibilidad: 0.8356
+Especificidad: 0.4766
+AUC-ROC: 0.7113
+Brecha de rendimiento F1 DRIVE vs CHASE_DB1: 0.7808
+Análisis: El gap suele explicarse por diferencias de dominio en iluminación, contraste, tamaño de vasos y estilos de adquisición. El modelo entrenado en DRIVE aprende patrones de textura y grosor específicos que pueden ser distintos en CHASE_DB1.
+
+4. Análisis cualitativo de fallos
+----------------------------------------
+Los vasos finos suelen ser los más difíciles de segmentar porque presentan bajo contraste, bordes estrechos y frecuentemente se confunden con ruido o sombras.
+La arquitectura U-Net recupera detalles finos utilizando conexiones de salto, pero la reducción espacial en el codificador puede eliminar información de capilares muy delgados. Las arterias grandes son más robustas, porque su ancho y contraste los hacen más fáciles de distinguir en los mapas de características profundas.
+En bifurcaciones y regiones oscuras, la capacidad del decoder para reconstruir la forma precisa depende de la calidad de los saltos y de que el bottleneck no pierda información local.
+
+5. Estrategia de adaptación de dominio o preprocesamiento
+----------------------------------------
+Se aplica CLAHE para mejorar el contraste local de las imágenes de fondo de ojo. Esto ayuda a resaltar vasos pequeños y a reducir la brecha entre dominios con diferentes condiciones de iluminación.
+No se realizó adaptación de dominio. Usa --adapt-target para activar fine-tuning con datos de CHASE_DB1.
